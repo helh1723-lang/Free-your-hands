@@ -1,0 +1,1 @@
+"""PaperHand backend package."""

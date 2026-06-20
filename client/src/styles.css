@@ -1,0 +1,648 @@
+:root {
+  font-family:
+    Inter, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+  color: #21313a;
+  background: #eef1ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1180px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: #1f6f78;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+button:hover:not(:disabled) {
+  background: #185b63;
+}
+
+button:disabled {
+  background: #a7b3b3;
+  cursor: not-allowed;
+}
+
+button.ghost {
+  background: #e4e9e5;
+  color: #21313a;
+}
+
+button.danger {
+  color: #b12a34;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #c9d1ce;
+  border-radius: 7px;
+  background: #fff;
+  color: #21313a;
+  padding: 8px 9px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2b7884;
+  box-shadow: 0 0 0 3px rgba(43, 120, 132, 0.14);
+}
+
+textarea {
+  min-height: 190px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.appShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 390px minmax(760px, 1fr);
+  background:
+    linear-gradient(90deg, #f8faf8 0, #f8faf8 390px, transparent 390px),
+    #eef1ef;
+}
+
+.sidebar {
+  height: 100vh;
+  overflow: auto;
+  padding: 18px;
+  border-right: 1px solid #d5dbd8;
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.brand p {
+  margin: 6px 0 0;
+  color: #66746f;
+  font-size: 13px;
+}
+
+.pulseDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #6c9f53;
+  margin-top: 8px;
+}
+
+.pulseDot.busy {
+  background: #d48d24;
+  animation: pulse 0.85s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.panel {
+  border-top: 1px solid #dde3df;
+  padding: 15px 0;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  font-weight: 700;
+}
+
+.panelTitle.compact {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.gridTunePanel {
+  border: 1px solid #d8e2df;
+  border-radius: 7px;
+  background: #f7faf9;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.formatPanel {
+  border: 1px solid #d8e2df;
+  border-radius: 7px;
+  background: #fbfcfb;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.alignTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.alignTabs button {
+  min-height: 34px;
+  border: 1px solid #cfd9d5;
+  background: #f6f9f8;
+  color: #2d3a35;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.alignTabs button.active {
+  border-color: #21313a;
+  background: #edf4f1;
+}
+
+.miniCheckLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4e5d58;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.miniCheckLine input {
+  width: 16px;
+  height: 16px;
+}
+
+.handwritingPanel {
+  border: 1px solid #d8e2df;
+  border-radius: 7px;
+  background: #fbfcfb;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.methodTabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.methodTabs button {
+  min-height: 48px;
+  border: 1px solid #cfd9d5;
+  border-radius: 7px;
+  background: #f6f9f8;
+  color: #2d3a35;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  padding: 7px 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.methodTabs button:hover {
+  border-color: #93aaa2;
+  transform: translateY(-1px);
+}
+
+.methodTabs button.active {
+  border-color: #21313a;
+  background: #edf4f1;
+}
+
+.methodTabs span {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.methodTabs small {
+  color: #6f8079;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.engineControlGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.engineControlGrid label {
+  display: grid;
+  gap: 5px;
+  color: #4e5d58;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.engineControlGrid input,
+.engineControlGrid select {
+  min-width: 0;
+  height: 34px;
+}
+
+.engineControlGrid input[type="color"] {
+  width: 100%;
+  padding: 3px;
+}
+
+.fontPool {
+  margin-top: 9px;
+  color: #4e5d58;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #d8e2df;
+  border-radius: 7px;
+  background: #f6f9f8;
+  padding: 0;
+}
+
+.fontPool summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 10px;
+  list-style-position: inside;
+  user-select: none;
+}
+
+.fontPool summary span {
+  color: #76847f;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fontPoolList {
+  display: grid;
+  gap: 7px;
+  max-height: 230px;
+  overflow: auto;
+  padding: 0 10px 10px 10px;
+}
+
+.fontPoolItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+
+.fontPoolItem.disabled {
+  color: #9aa6a2;
+}
+
+.fontPoolItem input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.gridDebug {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: #4e5d58;
+  font-size: 12px;
+}
+
+.gridDebug a {
+  color: #1f6f78;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fileButton {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 7px;
+  background: #21313a;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.fileButton.secondary {
+  background: #58685f;
+}
+
+.fileButton input {
+  display: none;
+}
+
+.controlGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.controlGrid label {
+  display: grid;
+  gap: 5px;
+  color: #66746f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.buttonRow button {
+  flex: 1;
+}
+
+.buttonRow button.ghost {
+  flex: 0 0 42px;
+  padding: 0;
+}
+
+.modeSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.modeSwitch button {
+  background: #e4e9e5;
+  color: #21313a;
+}
+
+.modeSwitch button.active {
+  background: #1f6f78;
+  color: #fff;
+}
+
+.hintBox {
+  border-radius: 7px;
+  background: #eef6f5;
+  border: 1px solid #c8ddda;
+  color: #365a5e;
+  padding: 9px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.checkLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 14px;
+  color: #4e5d58;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.checkLine input {
+  width: 16px;
+  height: 16px;
+}
+
+.errorBox {
+  border-radius: 7px;
+  background: #ffe9e7;
+  color: #9f1f2a;
+  padding: 10px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.outputLink {
+  display: block;
+  margin-top: 10px;
+  color: #1f6f78;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.workspace {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 62px 1fr;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #d5dbd8;
+  background: #fbfcfb;
+}
+
+.topbar strong {
+  display: block;
+  font-size: 17px;
+}
+
+.topbar span {
+  color: #66746f;
+  font-size: 13px;
+}
+
+.pageSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pageSwitch button {
+  background: #dce5e1;
+  color: #21313a;
+}
+
+.canvasGrid {
+  display: grid;
+  grid-template-columns: minmax(620px, 1fr) 470px;
+  gap: 18px;
+  padding: 18px;
+  overflow: auto;
+}
+
+.stageWrap,
+.previewWrap {
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.paperStage {
+  border: 1px solid #cdd5d1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f6f4ed;
+  box-shadow: 0 14px 35px rgba(33, 49, 58, 0.09);
+}
+
+.canvasStack {
+  display: grid;
+  gap: 10px;
+}
+
+.canvasToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #4e5d58;
+  font-size: 13px;
+}
+
+.canvasToolbarActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.miniButton {
+  min-height: 30px;
+  padding: 6px 10px;
+  background: #dce5e1;
+  color: #21313a;
+  flex: 0 0 auto;
+}
+
+.emptyCanvas,
+.previewBlank {
+  width: 100%;
+  min-height: 420px;
+  border: 1px dashed #b8c2bd;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #66746f;
+  background: #f8faf8;
+}
+
+.previewPage {
+  position: relative;
+  background: #fff;
+  border: 1px solid #cbd2cf;
+  box-shadow: 0 14px 35px rgba(33, 49, 58, 0.12);
+  overflow: hidden;
+}
+
+.previewPage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.previewWriting {
+  position: absolute;
+  inset: 0;
+}
+
+.previewNativeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.previewChar {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-family: "LXGW WenKai PaperHand Regular", "STXingkai", "FZShuTi", "KaiTi", "SimKai", serif;
+  font-weight: 400;
+  line-height: 1;
+  transform-origin: center;
+  user-select: none;
+  opacity: 0.96;
+  text-shadow: 0.25px 0.15px 0 rgba(30, 30, 30, 0.18);
+  -webkit-font-smoothing: antialiased;
+}
+
+.previewChar-handright {
+  opacity: 0.93;
+  text-shadow: 0.18px 0.1px 0 rgba(30, 30, 30, 0.12);
+}
+
+.previewChar-handwritten_js {
+  opacity: 0.94;
+  text-shadow: 0.35px 0.22px 0 rgba(20, 20, 20, 0.2);
+}
+
+.previewChar-text_to_handwriting {
+  opacity: 0.98;
+  text-shadow:
+    0.22px 0.12px 0 rgba(20, 20, 20, 0.2),
+    -0.14px 0 0 rgba(35, 35, 35, 0.12);
+}
+
+@media (max-width: 1260px) {
+  body {
+    min-width: 0;
+  }
+
+  .appShell {
+    grid-template-columns: 340px minmax(620px, 1fr);
+  }
+
+  .canvasGrid {
+    grid-template-columns: 1fr;
+  }
+}

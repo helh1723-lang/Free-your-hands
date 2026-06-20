@@ -1,0 +1,40 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+server/.venv/
+server/vendor/
+
+# Node / Vite
+node_modules/
+client/node_modules/
+client/dist/
+*.tsbuildinfo
+.npm-cache/
+
+# Runtime data and generated files
+outputs/
+data/templates/
+data/assets/
+scripts/.paperhand-dev.json
+*.log
+*.err.log
+
+# Local input and private working documents
+*.jpg
+*.jpeg
+*.docx
+PaperHand 产品与技术方案.docx
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
